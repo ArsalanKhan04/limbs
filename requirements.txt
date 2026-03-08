@@ -1,0 +1,22 @@
+# Inside-container Python dependencies for LIMBS
+# pyatspi is NOT here — it's a system package installed via python3-gi + gir1.2-atspi-2.0
+
+# Screen capture
+mss==9.0.1
+Pillow==10.1.0
+
+# Computer vision (headless variant — no display needed at import time)
+opencv-python-headless==4.8.1.78
+
+# OCR
+pytesseract==0.3.10
+
+# AI vision fallback
+anthropic==0.40.0
+
+# X11 utilities
+python-xlib==0.33
+
+# Utilities
+pyyaml==6.0.1
+python-dotenv==1.0.0
