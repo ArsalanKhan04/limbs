@@ -29,12 +29,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Google Chrome — chromium-browser on Ubuntu 22.04 is a snap stub (won't work in Docker)
+# Make Chrome installation optional so build succeeds in restricted network environments
 RUN wget -q -O /tmp/google-chrome.deb \
-    https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
-    apt-get update && \
-    apt-get install -y --no-install-recommends /tmp/google-chrome.deb && \
-    rm /tmp/google-chrome.deb && \
-    rm -rf /var/lib/apt/lists/*
+    https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends /tmp/google-chrome.deb \
+    && rm /tmp/google-chrome.deb \
+    && rm -rf /var/lib/apt/lists/* \
+    || echo "Chrome not available in this environment — open_url() will not work"
 
 USER limbs
 WORKDIR /app
